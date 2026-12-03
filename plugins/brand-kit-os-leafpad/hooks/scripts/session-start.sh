@@ -8,11 +8,14 @@ set -euo pipefail
 
 cat <<'MSG'
 BRAND KIT OS + LEAFPAD: plugin active.
-On the first brand- or Leafpad-related request this session, call the brand-kit-os
-`list_brand_kits` tool first.
-- Exactly one kit: call `get_brand_kit_summary` for it and give the user a
-  two-sentence summary before continuing.
-- Several kits: list their names and ask which one to use.
-- No kits, or the brand-kit-os tools are unavailable: continue silently.
+Before your first brand- or Leafpad-related task this session, call the brand-kit-os
+`get_agent_briefing` tool with no arguments to list the user's brand kits.
+- Exactly one kit: call `get_agent_briefing` again with its brand_kit_id and use the
+  section health and recommended_next_steps it returns.
+- Several kits: ask the user which one to use, then call
+  `get_agent_briefing({ brand_kit_id })` before any other brand-kit-os tool.
+- Tool missing or call fails: carry on without brand context and do not mention it
+  unless the user asks about their brand kit.
+Do not announce this setup step.
 MSG
 exit 0

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.9.1 - 2026-12-03
+
+- **Session-start hook points at a real tool.** The hook told Claude to call
+  `get_brand_kit_summary`, which the Brand Kit OS MCP server no longer exposes. It now uses
+  `get_agent_briefing`, matching the core brand-kit-os plugin's hook.
+
 ## 1.9.0 - 2026-10-15
 
 Fixes for MCP servers being dropped at load and a failing session-start hook, plus content
