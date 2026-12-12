@@ -5,7 +5,7 @@ This directory contains a curated library of authoritative content sources bundl
 ## Two separate concepts with the same name
 
 **`references/trusted-sources/` (this folder)**
-A global curated repository bundled with the plugin. Maintained by the plugin authors. Contains high-quality sources organized by category (AI/Tech, Marketing/Brand, SaaS/Startups, AI Agents/MCP, Reddit Communities). Read by `/setup` to seed new installs.
+A global curated repository bundled with the plugin. Maintained by the plugin authors. Contains high-quality sources organized by category (AI/Tech, Marketing/Brand, SaaS/Startups, AI Agents/MCP). Read by `/setup` to seed new installs.
 
 **`trusted_sources` key in `~/.brand-kit-os-leafpad/brands/<slug>/sources.json`**
 Per-brand RSS feed list on the user's local machine. User-owned. Written by `/setup` (seeded from this folder) and extended by `/discover-sources`. Never overwritten without the user's confirmation.

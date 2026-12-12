@@ -72,7 +72,7 @@ Setup must be run before any other plugin command. It is safe to re-run at any t
      "active_brand_kit_id": "<from step 2>",
      "active_brand_kit_slug": "<from step 2>",
      "active_leafpad_org": "<from step 3>",
-     "plugin_version": "1.11.0",
+     "plugin_version": "1.11.1",
      "setup_completed_at": "<today's date ISO 8601>",
      "setup_completed_by": "setup-command"
    }
@@ -116,7 +116,7 @@ Setup must be run before any other plugin command. It is safe to re-run at any t
 
    Backward compatibility: if `~/.brand-kit-os-leafpad/registry.json` exists from a pre-v1.7.0 install, do not delete it. Mention it to the user and suggest they can manually migrate its `trusted_sources` into the new `brands/<slug>/sources.json`.
 
-7. **Source discovery**: Tell the user: "Now I'll scan your Gmail for newsletters you subscribe to and set up your content sources. This is where topic ideas come from. You can also add Substack feeds, Reddit communities, your website, and competitor sites."
+7. **Source discovery**: Tell the user: "Now I'll scan your Gmail for newsletters you subscribe to and set up your content sources. This is where topic ideas come from. You can also add Substack feeds, your website, and competitor sites."
 
    Run the `discover-sources` command inline (see `commands/discover-sources.md`). Pass `brand_kit_slug` and `brand_kit_id` as context. Discovery runs interactively: the user answers a few questions.
 
@@ -124,7 +124,7 @@ Setup must be run before any other plugin command. It is safe to re-run at any t
 
 8. **Seed trusted sources**: After discovery, offer to seed curated sources from the plugin's built-in repository:
 
-   "I can also add curated sources from our trusted sources library. Which categories are relevant to your brand? (Select all that apply): AI/Tech, Marketing/Brand, SaaS/Startups, AI Agents/MCP, Reddit Communities"
+   "I can also add curated sources from our trusted sources library. Which categories are relevant to your brand? (Select all that apply): AI/Tech, Marketing/Brand, SaaS/Startups, AI Agents/MCP"
 
    Read `references/trusted-sources/default-sources.json`. For each category the user selects, add all entries from that category into `trusted_sources` in `brands/<slug>/sources.json`. Merge additively: never overwrite entries that discovery already added. Deduplicate by `rss` URL before saving.
 

@@ -43,7 +43,6 @@ Run `/brand-kit-os-leafpad:discover-sources` at any time to expand your sources 
 
 - Gmail newsletter scan: finds newsletters you already subscribe to and extracts their RSS feeds
 - Substack: add publications you follow by slug or profile URL
-- Reddit: add subreddit RSS feeds by name
 - Your website: monitors your own blog for publishing history
 - Competitors: monitors competitor blogs via RSS or Firecrawl scrape
 

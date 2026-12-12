@@ -1,6 +1,6 @@
 ---
 name: discover-sources
-description: Discover and add content sources for topic research. Scans Gmail for newsletters, accepts Substack/Reddit/website/competitor URLs, validates RSS feeds, and scrapes non-RSS sites via Firecrawl or Apify. Merges all findings additively into brands/<slug>/sources.json.
+description: Discover and add content sources for topic research. Scans Gmail for newsletters, accepts Substack/website/competitor URLs, validates RSS feeds, and scrapes non-RSS sites via Firecrawl or Apify. Merges all findings additively into brands/<slug>/sources.json.
 argument-hint: (no arguments — runs the discovery interview)
 ---
 
@@ -76,16 +76,7 @@ If the user provides slugs or a profile URL:
 - Validate via feedparser (same bash snippet as Step 2)
 - Add valid feeds to the staging list
 
-### Step 4: Reddit communities (optional)
-
-Ask: "Any Reddit communities relevant to your brand? Enter subreddit names without r/ (e.g. `SaaS, marketing, branding`), or press enter to skip."
-
-For each subreddit provided:
-- RSS URL: `https://www.reddit.com/r/<subreddit>/.rss`
-- Validate via feedparser
-- Add valid feeds to the staging list
-
-### Step 5: Your website and blog (optional)
+### Step 4: Your website and blog (optional)
 
 Ask: "What is your website URL? I'll look for a blog RSS feed to track your own publishing history."
 
@@ -96,7 +87,7 @@ If provided:
   - Extract post titles and URLs from the scraped content
   - Add as a `type: "html-scrape"` entry in `competitor_content_feeds` (not `trusted_sources`) with `scrape_interval: "weekly"`
 
-### Step 6: Competitor websites (optional)
+### Step 5: Competitor websites (optional)
 
 Ask: "Any competitor websites or industry blogs you want to monitor? Enter URLs separated by commas, or press enter to skip."
 
@@ -107,7 +98,7 @@ For each URL provided:
   - Add as `type: "html-scrape"` in `competitor_content_feeds`
 - If Firecrawl is unavailable: try Apify `call-actor` with actor `apify/web-scraper` and `startUrls: [url]`
 
-### Step 7: Merge and save
+### Step 6: Merge and save
 
 Take the dedup set from Step 1 and merge all staged feeds.
 
@@ -119,7 +110,7 @@ For each new `trusted_sources` entry, use this schema:
   "url": "<website URL>",
   "rss": "<validated RSS URL>",
   "type": "rss",
-  "category": "<ai_tech | marketing_brand | saas_startups | reddit | personal | competitor>",
+  "category": "<ai_tech | marketing_brand | saas_startups | personal | competitor>",
   "added_by": "discover-sources",
   "added_at": "<ISO 8601 date>"
 }
@@ -140,7 +131,7 @@ For `competitor_content_feeds` entries (sites with no RSS):
 
 Write the merged result back to `brands/<slug>/sources.json`. Never overwrite existing entries; only append new ones. Deduplicate by `rss` field before saving.
 
-### Step 8: Report
+### Step 7: Report
 
 Output a summary:
 
@@ -149,7 +140,6 @@ Source discovery complete
 
 Gmail newsletters:    <N> feeds added
 Substack:             <N> feeds added
-Reddit communities:   <N> feeds added
 Your website:         <found | not found>
 Competitor sites:     <N> monitored (RSS: <n>, scrape: <n>)
 
