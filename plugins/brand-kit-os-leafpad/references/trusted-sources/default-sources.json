@@ -133,6 +133,24 @@
           "type": "rss"
         }
       ]
+    },
+    "community": {
+      "label": "Community / Discussion",
+      "description": "High-signal community discussion feeds for topic research (replaces Reddit, which ended public RSS support on 2026-11-13)",
+      "sources": [
+        {
+          "name": "Hacker News (front page)",
+          "url": "https://news.ycombinator.com",
+          "rss": "https://hnrss.org/frontpage",
+          "type": "rss"
+        },
+        {
+          "name": "Lobsters",
+          "url": "https://lobste.rs",
+          "rss": "https://lobste.rs/rss",
+          "type": "rss"
+        }
+      ]
     }
   }
 }

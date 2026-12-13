@@ -2,7 +2,7 @@
 
 ## 1.11.1 - 2026-12-12
 
-Verified the curated RSS feeds in `references/trusted-sources/default-sources.json` with feedparser and corrected or pruned the broken ones. Feed count 28 to 18.
+Verified the curated RSS feeds in `references/trusted-sources/default-sources.json` with feedparser and corrected or pruned the broken ones. Feed count 28 to 20.
 
 - **Fixed (feed URL corrected and re-validated):**
   - First Round Review: `review.firstround.com/rss.xml` to `review.firstround.com/glossary/rss/`.
@@ -10,6 +10,7 @@ Verified the curated RSS feeds in `references/trusted-sources/default-sources.js
   - Brand New (UnderConsideration): `brandnew/index.rdf` to `brandnew/atom.xml`.
 - **Removed (no working public feed):** Anthropic Blog (no public RSS), LangChain Blog (dev blog retired; old feed redirects to a non-feed page), The Neuron (feed endpoint dead), Indie Hackers (no public RSS).
 - **Removed the Reddit Communities category (all six feeds):** Reddit ended public RSS support on 2026-11-13 with no replacement for feeds outside a community you moderate, so the feeds no longer return entries. Also pruned the now-dead Reddit step from `/discover-sources` and the Reddit option from `/setup` seeding, and the Reddit RSS references in the trusted-sources and file-structure docs.
+- **Added a Community / Discussion category** as the Reddit replacement: Hacker News front page (`hnrss.org/frontpage`) and Lobsters (`lobste.rs/rss`), both validated. There is no official RSS replacement for subreddits, so these cover the same community-discussion signal.
 - **Kept as-is:** feeds that are live for real users but unreachable from the CI network due to rate-limiting or bot protection (VentureBeat AI, Marketing Week, Content Marketing Institute, a16z). These were not removed.
 
 ## 1.11.0 - 2026-11-19

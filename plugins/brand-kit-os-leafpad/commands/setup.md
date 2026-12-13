@@ -124,7 +124,7 @@ Setup must be run before any other plugin command. It is safe to re-run at any t
 
 8. **Seed trusted sources**: After discovery, offer to seed curated sources from the plugin's built-in repository:
 
-   "I can also add curated sources from our trusted sources library. Which categories are relevant to your brand? (Select all that apply): AI/Tech, Marketing/Brand, SaaS/Startups, AI Agents/MCP"
+   "I can also add curated sources from our trusted sources library. Which categories are relevant to your brand? (Select all that apply): AI/Tech, Marketing/Brand, SaaS/Startups, AI Agents/MCP, Community"
 
    Read `references/trusted-sources/default-sources.json`. For each category the user selects, add all entries from that category into `trusted_sources` in `brands/<slug>/sources.json`. Merge additively: never overwrite entries that discovery already added. Deduplicate by `rss` URL before saving.
 
