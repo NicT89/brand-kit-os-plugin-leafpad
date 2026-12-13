@@ -42,7 +42,6 @@ Supported source types for `trusted_sources`:
 - `rss` — Substack, newsletters, most blogs. Fetched with `feedparser` via bash. Pattern for Substack: `https://<publication>.substack.com/feed`
 - `atom` — Some GitHub changelogs, developer blogs. Also fetched with `feedparser`.
 - `html` — Sites without feeds. Scraped via WebFetch or Firecrawl.
-- Reddit RSS: `https://www.reddit.com/r/<subreddit>.rss`
 
 ### `brands/<slug>/pipeline.json` (optional)
 Overrides the brand's entry in the bundled `references/pipeline-brands.json`, which configures `/weekly-schedule`, `/post-qa` and `/blog-analytics` (kit id, Leafpad org, site URL, blog path, CTA, cadence, monthly allocation, digest Slack channel, report channel, Search Console and GA4 ids). Same shape as one entry under `brands` in that file.
